@@ -40,5 +40,5 @@ This is an Online Shopping Website developed for Vishal Traders. The website pro
 Academic / Web Development Project
 
 ## Developed By
-Yash Vijapure
+Yash Vijapure and
 Vikram Sherla
