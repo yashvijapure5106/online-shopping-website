@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Manage Products</title>
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+margin:0;
+background: linear-gradient(135deg,#f5f7fa,#c3cfe2);
+}
+
+/* HEADER */
+
+header{
+background: #222;
+color: white;
+padding: 15px;
+text-align:center;
+ justify-content: center;
+}
+
+
+
+
+        header, nav{
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+
+
+/* CONTAINER */
+
+.container{
+max-width:1100px;
+margin:40px auto;
+}
+
+/* GRID */
+
+#list{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+gap:25px;
+}
+
+/* CARD */
+
+.product{
+background:white;
+border-radius:12px;
+padding:18px;
+box-shadow:0 6px 15px rgba(0,0,0,0.08);
+text-align:center;
+transition:.3s;
+}
+
+.product:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,0,0,0.15);
+}
+
+.product img{
+width:100%;
+height:160px;
+object-fit:contain;
+margin-bottom:10px;
+}
+
+.price{
+color:#667eea;
+font-weight:bold;
+}
+
+.stock{
+font-size:14px;
+margin-bottom:10px;
+}
+
+/* BUTTONS */
+
+.btn-group{
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+button{
+padding:8px 12px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+color:white;
+}
+
+.button{
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.edit-btn{
+background:#667eea;
+}
+
+.delete-btn{
+background:#ff4d4d;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+    
+  <h1>Manage Products</h1>
+
+</header>
+
+<nav>
+    <a href="admin-dashboard.html">Dashboard</a>
+    <a href="add-product.html">Add Product</a>
+ <a href="order-history.html">Order History</a>
+</nav>
+
+<div class="container">
+
+<div id="list"></div>
+
+</div>
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function show(){
+
+let html="";
+
+products.forEach((p,i)=>{
+
+html+=`
+
+<div class="product">
+
+<img src="${p.image}">
+
+<h3>${p.name}</h3>
+
+<div class="price">₹${p.price}</div>
+
+<div class="stock">Stock : ${p.stock}</div>
+
+<div class="btn-group">
+
+<button class="edit-btn" onclick="edit(${i})">Edit</button>
+
+<button class="delete-btn" onclick="del(${i})">Delete</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("list").innerHTML=html;
+
+}
+
+show();
+
+function del(i){
+
+products.splice(i,1);
+
+localStorage.setItem("products",JSON.stringify(products));
+
+show();
+
+}
+
+function edit(i){
+
+let p=products[i];
+
+let name=prompt("Edit Name",p.name);
+let price=prompt("Edit Price",p.price);
+let stock=prompt("Edit Stock",p.stock);
+
+p.name=name;
+p.price=price;
+p.stock=stock;
+
+localStorage.setItem("products",JSON.stringify(products));
+
+show();
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add Product</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+background:linear-gradient(135deg,#f5f7fa,#c3cfe2);
+}
+
+header, nav {
+            background: #222;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 10px;
+            text-decoration: none;
+        }
+
+
+.container{
+display:flex;
+justify-content:center;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+width:420px;
+border-radius:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+input{
+width:95%;
+padding:10px;
+margin:8px 0;
+}
+
+button{
+width:100%;
+padding:10px;
+background:#4facfe;
+color:white;
+border:none;
+cursor:pointer;
+border-radius:6px;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#4facfe;
+color:white;
+}
+
+.delete-btn{
+background:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Add / Delete Product</h2>
+</header>
+
+
+<nav>
+    <a href="admin-dashboard.html">Dashboard</a>
+<a href="products-lists.html">Stock</a>
+<a href="order-history.html">Order History</a>
+</nav>
+
+
+<div class="container">
+
+<div class="card">
+
+<input type="text" id="pname" placeholder="Product Name">
+
+<input type="number" id="pprice" placeholder="Price">
+
+<input type="text" id="pimage" placeholder="Image Name (pen.jpg)">
+
+<button onclick="addProduct()">Add Product</button>
+
+<table>
+
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Delete</th>
+</tr>
+</thead>
+
+<tbody id="productTable"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script>
+
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function addProduct(){
+
+let name=document.getElementById("pname").value;
+let price=parseFloat(document.getElementById("pprice").value);
+let image=document.getElementById("pimage").value;
+
+if(!name || !price){
+alert("Enter valid details");
+return;
+}
+
+let id = Date.now();
+
+products.push({
+id:id,
+name:name,
+price:price,
+image:image
+});
+
+localStorage.setItem("products",JSON.stringify(products));
+
+document.getElementById("pname").value="";
+document.getElementById("pprice").value="";
+document.getElementById("pimage").value="";
+
+displayProducts();
+
+}
+
+function displayProducts(){
+
+let table=document.getElementById("productTable");
+
+table.innerHTML="";
+
+products.forEach((p,i)=>{
+
+table.innerHTML+=`
+
+<tr>
+<td>${p.name}</td>
+<td>₹${p.price}</td>
+<td>
+<button class="delete-btn" onclick="deleteProduct(${i})">Delete</button>
+</td>
+</tr>
+
+`;
+
+});
+
+}
+
+function deleteProduct(i){
+
+products.splice(i,1);
+
+localStorage.setItem("products",JSON.stringify(products));
+
+displayProducts();
+
+}
+
+displayProducts();
+
+</script>
+
+</body>
+</html>

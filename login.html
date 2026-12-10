@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login - Vishal Traders</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#667eea,#764ba2);
+}
+.container{
+background:white;
+width:400px;
+max-height:420px;
+overflow-y:auto;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+text-align:center;
+}
+h2{margin-bottom:15px;}
+input, textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+button{
+width:100%;
+padding:10px;
+border:none;
+border-radius:8px;
+background:linear-gradient(135deg,#00c6ff,#0072ff);
+color:white;
+font-size:16px;
+cursor:pointer;
+margin-top:10px;
+}
+.toggle{
+margin-top:15px;
+font-size:14px;
+cursor:pointer;
+color:#0072ff;
+}
+.hidden{display:none;}
+
+button:hover{
+transform:scale(1.03);
+transition:0.3s;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div style="text-align:center; margin-bottom:15px;">
+<img src="logo3.png" width="175">
+</div>
+
+<h2 id="form-title">Login</h2>
+
+<div id="login-form">
+<input type="text" id="login-username" placeholder="Username">
+<input type="password" id="login-password" placeholder="Password">
+<button onclick="loginUser()">Login</button>
+</div>
+
+<div id="register-form" class="hidden">
+
+<input type="text" id="fullname" placeholder="Full Name">
+<input type="text" id="username" placeholder="Username">
+<input type="email" id="email" placeholder="Email">
+<input type="tel" id="phone" placeholder="Mobile Number">
+<input type="date" id="dob">
+<textarea id="address" placeholder="Full Address"></textarea>
+<input type="password" id="password" placeholder="Password">
+<input type="password" id="confirm-password" placeholder="Confirm Password">
+
+<button onclick="registerUser()">Register</button>
+
+</div>
+
+<div class="toggle" onclick="toggleForm()" id="toggle-text">
+Don't have account? Register
+</div>
+
+</div>
+
+<script>
+
+let isLogin=true;
+
+function toggleForm(){
+isLogin=!isLogin;
+
+document.getElementById("login-form").classList.toggle("hidden");
+document.getElementById("register-form").classList.toggle("hidden");
+
+document.getElementById("form-title").innerText=isLogin?"Login":"Register";
+document.getElementById("toggle-text").innerText=
+isLogin?"Don't have account? Register":"Already have account? Login";
+}
+
+function registerUser(){
+
+let password = document.getElementById("password").value;
+let confirmPassword = document.getElementById("confirm-password").value;
+
+if(password !== confirmPassword){
+alert("Passwords do not match");
+return;
+}
+
+let user = {
+    fullname: document.getElementById("fullname").value,
+    username: document.getElementById("username").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    dob: document.getElementById("dob").value,
+    address: document.getElementById("address").value,
+    password: password
+};
+
+localStorage.setItem("userData", JSON.stringify(user));
+
+alert("Registration Successful!");
+toggleForm();
+}
+
+
+function loginUser(){
+
+let username=document.getElementById("login-username").value;
+let password=document.getElementById("login-password").value;
+
+let storedData=JSON.parse(localStorage.getItem("userData"));
+
+if(!storedData){
+alert("Register first");
+return;
+}
+
+if(username===storedData.username && password===storedData.password){
+localStorage.setItem("isLoggedIn","true");
+window.location.href="index.html";
+}else{
+alert("Invalid details");
+}
+
+}
+
+</script>
+</body>
+</html>

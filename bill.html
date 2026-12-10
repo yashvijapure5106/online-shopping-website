@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vishal Traders Bill</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+font-family:'Poppins',sans-serif;
+margin:0;
+background:linear-gradient(135deg,#f5f7fa,#c3cfe2);
+padding:30px;
+}
+
+.bill-box{
+max-width:900px;
+margin:auto;
+background:white;
+border-radius:10px;
+padding:30px;
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+
+
+.back-btn{
+background:white;
+color:#333;
+border:none;
+padding:8px 15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+
+.header{
+text-align:center;
+border-bottom:2px solid #eee;
+padding-bottom:15px;
+}
+
+.header h1{
+color:#667eea;
+margin:5px 0;
+}
+
+.details{
+margin-top:20px;
+font-size:16px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#667eea;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #ddd;
+text-align:center;
+}
+
+.total-row{
+font-weight:600;
+background:#f2f2f2;
+}
+
+.footer{
+margin-top:40px;
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+/* PRINT BUTTON */
+
+.print-btn{
+
+margin-top:30px;
+
+background:linear-gradient(135deg,#667eea,#764ba2);
+
+color:white;
+
+border:none;
+
+padding:12px 25px;
+
+font-size:16px;
+
+border-radius:8px;
+
+cursor:pointer;
+
+}
+
+/* HIDE BUTTON WHEN PRINTING */
+
+@media print{
+
+.print-btn{
+
+display:none;
+
+}
+
+body{
+
+background:white;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+
+
+<div class="bill-box">
+
+<div class="header">
+
+<h3>TAX INVOICE</h3>
+<h1>Vishal Traders</h1>
+
+<p>All Types of Stationery Supplies</p>
+<p>Solapur - 413002</p>
+<p>Phone : 9422653167 | 8087422290</p>
+
+</div>
+
+<div class="details">
+
+<p><b>Customer Name :</b> <span id="customer-name"></span></p>
+<p><b>Mobile :</b> <span id="customer-mobile"></span></p>
+<p><b>Address :</b> <span id="customer-address"></span></p>
+<p><b>Date :</b> <span id="bill-date"></span></p>
+
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>Sr No</th>
+<th>Item Name</th>
+<th>Qty</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody id="bill-items"></tbody>
+
+<tr class="total-row">
+<td colspan="4">Grand Total</td>
+<td id="grand-total"></td>
+</tr>
+
+</table>
+
+
+<center>
+
+<button class="print-btn" onclick="printBill()">🖨 Print Bill</button>
+
+<button class="print-btn" onclick="goHome()">⬅ Back</button>
+
+</center>
+
+</div>
+
+<script>
+
+/* CUSTOMER DETAILS */
+
+let customer = JSON.parse(localStorage.getItem("customer")) || {};
+
+document.getElementById("customer-name").innerText = customer.name || "-";
+document.getElementById("customer-mobile").innerText = customer.mobile || "-";
+document.getElementById("customer-address").innerText = customer.address || "-";
+
+/* DATE */
+
+let today = new Date();
+document.getElementById("bill-date").innerText = today.toLocaleDateString();
+
+/* LOAD BILL CART */
+
+let cart = JSON.parse(localStorage.getItem("billCart")) || [];
+
+let billItems = document.getElementById("bill-items");
+
+let total = 0;
+
+cart.forEach((item,index)=>{
+
+let itemTotal = item.price * item.quantity;
+
+total += itemTotal;
+
+billItems.innerHTML += `
+
+<tr>
+<td>${index+1}</td>
+<td>${item.name}</td>
+<td>${item.quantity}</td>
+<td>₹${item.price}</td>
+<td>₹${itemTotal}</td>
+</tr>
+
+`;
+
+});
+
+document.getElementById("grand-total").innerText = "₹"+total;
+
+/* PRINT FUNCTION */
+
+function printBill(){
+
+window.print();
+
+}
+
+function goHome(){
+window.location.href="index.html";
+}
+
+</script>
+
+</body>
+</html>

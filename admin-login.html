@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login | Vishal Traders</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    height:100vh;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Glass Card */
+.login-card{
+    width:380px;
+    padding:35px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    border-radius:18px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.3);
+    color:white;
+    text-align:center;
+}
+
+/* Logo */
+.logo{
+    width:70px;
+    height:70px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#00f2fe,#4facfe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:30px;
+    font-weight:bold;
+}
+
+/* Headings */
+.login-card h2{
+    margin-bottom:5px;
+    font-size:26px;
+}
+
+.login-card p{
+    font-size:14px;
+    opacity:0.85;
+    margin-bottom:25px;
+}
+
+/* Inputs */
+.input-group{
+    position:relative;
+    margin-bottom:18px;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    outline:none;
+    font-size:15px;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background: linear-gradient(to right,#00f2fe,#4facfe);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Error */
+.error{
+    margin-top:12px;
+    font-size:14px;
+    color:#ffcccc;
+}
+
+/* Footer */
+.footer{
+    margin-top:25px;
+    font-size:12px;
+    opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <div class="logo">VT</div>
+    <h2>Admin Login</h2>
+    <p>Vishal Traders Management System</p>
+
+    <div class="input-group">
+        <input type="text" id="username" placeholder="Admin Username">
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="password" placeholder="Password">
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <div id="error" class="error"></div>
+
+    <div class="footer">
+        © 2026 Vishal Traders
+    </div>
+</div>
+
+<script>
+function login(){
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "1234";
+
+    let u = document.getElementById("username").value;
+    let p = document.getElementById("password").value;
+    let err = document.getElementById("error");
+
+    if(u === ADMIN_USER && p === ADMIN_PASS){
+        localStorage.setItem("adminLoggedIn","true");
+        window.location.href="admin-dashboard.html";
+    }else{
+        err.innerText = "Invalid login credentials!";
+    }
+}
+</script>
+
+</body>
+</html>
